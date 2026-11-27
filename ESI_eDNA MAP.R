@@ -4,10 +4,10 @@
 ## From Nick - I would make this map script a separate script Claire!
 
 #Make a map of eDNA sites in the ESI
-#install.packages("sf")
-#install.packages("raster")
-#install.packages("ggplot2")
-#install.packages("dplyr")
+install.packages("sf")
+install.packages("raster")
+install.packages("ggplot2")
+install.packages("dplyr")
 library(sf)
 library(raster)
 library(ggplot2)
@@ -27,7 +27,10 @@ cleaned_sites <- sites_clean%>%
 
 target_sites <- c("TaylorHead", "Moosehead", "Goldboro", "Little Harbour", "Conrod Beach")
 
-cleaned_sites <- cleaned_sites %>% 
+##to get rid of all the N/A in dataset
+cleaned_sites <-cleaned_sites %>% na.omit(Lat,Long)
+
+cleaned_sites <- sites_clean %>% 
   filter(Site %in% target_sites) %>%
   group_by(Site) %>%
   slice_sample(n = 1) %>%
@@ -69,8 +72,8 @@ ggplot()+
   xlab(label = "Longitude")+
   ylab(label="Latitude")+
   geom_point(data=cleaned_sites, aes(x=Long, y=Lat, color=Site, shape=Site), size=4)+
-  scale_color_manual(name="Site",values = c("Moosehead"="blue4", "Conrod Beach"="green3", "Goldboro"="green3", "Little Harbour"="blue4", "Taylor Head"="blue4"))+
-  scale_shape_manual(name="Site", values= c("Moosehead"=18, "Conrod Beach"=17, "Goldboro"=16, "Little Harbour"=20, "Taylor Head"=15))+
+  scale_color_manual(name="Site",values = c("Moosehead"="red4", "Conrod Beach"="green3", "Goldboro"="green3", "Little Harbour"="blue4", "Taylor Head"="yellow3"))+
+  scale_shape_manual(name="Site", values= c("Moosehead"=16, "Conrod Beach"=17, "Goldboro"=15, "Little Harbour"=16, "Taylor Head"=16))+
   #geom_point(data=perley.sites, aes(x=lon, y=lat), shape=21, colour='black', fill="cornflowerblue", size=4)+
   theme_bw()+
   theme(axis.text.y = element_text(colour = "black", size = 14, face = "bold"), 
