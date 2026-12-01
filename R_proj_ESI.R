@@ -33,7 +33,7 @@ filtered_asv_data <- filter_low_reads(asv_data)
 #Now the 2023 COI seining data (ASV data and rdp.ouput as taxonomy)
 ## from Nick - don't need to read in tables since you have these above as asv_data and taxrdp but it's also fine to do
 ## Also note, remove "row.names=FALSE" from the below file name you're reading in - everything in between quotes is a string that R reads as a file name :)
-esi23.coi.asv <-read.table("filtered_asv_data.tsv, row.names=FALSE", header = T, sep="\t") %>% glimpse()
+esi23.coi.asv <-read.table("filtered_asv_data.tsv", header = T, sep="\t") %>% glimpse()
 esi23.coi.taxa <-read.table("data/2023/COI-LERAYXT/rdp.output", header = F, sep="\t") %>% select(c("V1","V12","V15", "V24","V26","V27","V29"))
 
 #MERGE
