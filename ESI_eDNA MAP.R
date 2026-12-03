@@ -79,3 +79,6 @@ ggplot()+
   theme(axis.text.y = element_text(colour = "black", size = 14, face = "bold"), 
         axis.text.x = element_text(colour = "black", face = "bold", size = 14),
         text=element_text(size=18))
+
+##Saving map to project folder (Width=10 and height=8 ensures that the x and y axis information isn't colliding)
+ggsave(filename = "data/mapping_shapefiles/ESI_site_map.png", plot = ESI_site_map, device = NULL, path = NULL, scale = 1, width = 10, height = 8, units =  c("in"), dpi = 300, limitsize = TRUE, bg = "white" )
